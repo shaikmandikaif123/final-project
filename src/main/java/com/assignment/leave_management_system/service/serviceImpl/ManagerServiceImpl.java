@@ -43,7 +43,7 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public String approveLeave(Long leaveId) {
+    public void approveLeave(Long leaveId) {
 
         LeaveRequest leave = leaveRepository.findById(leaveId)
                 .orElseThrow(() -> new RuntimeException("Leave not found"));
@@ -57,12 +57,10 @@ public class ManagerServiceImpl implements ManagerService {
         );
 
         leaveRepository.save(leave);
-
-        return "Leave Approved";
     }
 
     @Override
-    public String rejectLeave(Long leaveId) {
+    public void rejectLeave(Long leaveId) {
 
         LeaveRequest leave = leaveRepository.findById(leaveId)
                 .orElseThrow(() -> new RuntimeException("Leave not found"));
@@ -70,7 +68,5 @@ public class ManagerServiceImpl implements ManagerService {
         leave.setStatus(LeaveStatus.REJECTED);
 
         leaveRepository.save(leave);
-
-        return "Leave Rejected";
     }
 }

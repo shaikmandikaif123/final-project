@@ -7,8 +7,8 @@ public interface ManagerService {
 
     List<LeaveResponseDTO> getPendingLeaves(Long managerId);
 
-    String approveLeave(Long leaveId);
+    void approveLeave(Long leaveId);
 
-    String rejectLeave(Long leaveId);
+    void rejectLeave(Long leaveId);
 
 }
